@@ -729,7 +729,7 @@ deploy-auth-prod:
     - kubectl apply -f k8s/auth/deployment.yaml -n meterstream
 
     # Enable test data seeding with production password
-    - kubectl -n meterstream set env deploy/auth SEED_TEST_DATA=true
+    - kubectl -n meterstream set env deploy/auth SEED_TEST_DATA=false # false for prod
     - kubectl -n meterstream set env deploy/auth TEST_USER_PASSWORD="$TEST_USER_PASSWORD"
 
     - |
